@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 
@@ -9,8 +9,8 @@ namespace Faker.Locales
         internal static Locale Create(LocaleType localType)
         {
             foreach(var type in Assembly.GetExecutingAssembly().GetTypes())
-            { 
-                if (type.BaseType == typeof(Locale) || type.BaseType == typeof(En))
+            {
+                if (type.BaseType == typeof(Locale))
                 {
                     var attr = Attribute.GetCustomAttribute(type, typeof(LocaleAttribute)) as LocaleAttribute;
                     if(attr != null && attr.LocaleType == localType)
@@ -27,7 +27,7 @@ namespace Faker.Locales
             List<LocaleType> list = new List<LocaleType>();
             foreach (var type in Assembly.GetExecutingAssembly().GetTypes())
             {
-                if (type.BaseType == typeof(En) || type.BaseType == typeof(Locale))
+                if (type.BaseType == typeof(Locale))
                 {
                     var attr = Attribute.GetCustomAttribute(type, typeof(LocaleAttribute)) as LocaleAttribute;
                     if (attr != null)

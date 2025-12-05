@@ -1,4 +1,4 @@
-﻿namespace Faker.Locales
+namespace Faker.Locales
 {
     [Locale(LocaleType.en_IND)]
     internal class EN_IND : En
@@ -956,7 +956,7 @@
             }
         }
 
-        public override string[] FreeEmailDomain
+        public new string[] FreeEmailDomain
         {
             get
             {
@@ -967,7 +967,7 @@
             }
         }
 
-        public override string[] DomainSuffix
+        public new string[] DomainSuffix
         {
             get
             {
@@ -983,7 +983,7 @@
             }
         }
 
-        public override string[] CompanySuffix
+        public new string[] CompanySuffix
         {
             get
             {
@@ -998,7 +998,7 @@
             }
         }
 
-        public override string[] PhoneNumberFormat
+        public new string[] PhoneNumberFormat
         {
             get
             {

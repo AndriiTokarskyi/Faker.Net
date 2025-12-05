@@ -1,5 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using System.Reflection;
 using Faker.Random;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -22,7 +23,9 @@ namespace Faker.Net.Test.RandomTest
             for (int i = 0; i < sourceSize; i++) resultCount.Add(i, 0);
             for (int i = 0; i < iter; i++)
             {
-                var result = Selector.GetMultipleRandomItemsFromList(source, selectionSize);
+                var selectorType = Type.GetType("Faker.Random.Selector, Faker.Net");
+                var method = selectorType.GetMethod("GetMultipleRandomItemsFromList", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+                var result = (IEnumerable<int>)method.Invoke(null, new object[] { source, selectionSize });
                 foreach (var r in result) resultCount[r]++;
             }
 

@@ -1,13 +1,13 @@
-﻿namespace Faker.Locales
+namespace Faker.Locales
 {
     [Locale(LocaleType.en_US)]
-    internal class En_US : En
+    internal class En_US
     {
-        public override string[] DomainSuffix
+        public virtual string[] DomainSuffix
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "com",
                                     "us",
                                     "biz",
@@ -15,7 +15,7 @@
                                     "name",
                                     "net",
                                     "org"
-                
+
                 };
             }
         }

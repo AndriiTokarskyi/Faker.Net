@@ -1,16 +1,16 @@
-﻿namespace Faker.Locales
+namespace Faker.Locales
 {
     [Locale(LocaleType.fa)]
     internal class Fa : En
     {
-        public override string Title { get { return "Farsi"; } }
+        public override string[] Title { get { return new[] { "Farsi" }; } }
 
         #region Name
         public override string[] FirstName
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "آبان دخت",
                                     "آبتین",
                                     "آتوسا",
@@ -732,7 +732,7 @@
                                     "یاور",
                                     "یزدان",
                                     "یگانه",
-                                    "یوشیتا"           
+                                    "یوشیتا"
                 };
             }
         }
@@ -741,7 +741,7 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "عارف",
                                     "عاشوری",
                                     "عالی",
@@ -885,7 +885,7 @@
                                     "یاحقی",
                                     "یادگار",
                                     "یثربی",
-                                    "یلدا"            
+                                    "یلدا"
                 };
             }
         }
@@ -894,10 +894,10 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "آقای",
                                     "خانم",
-                                    "دکتر"            
+                                    "دکتر"
                 };
             }
         }
@@ -906,9 +906,9 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "{0.8}{FirstName} {LastName}",
-                                    "#{NamePrefix} @{Name.GetFirstName} @{Name.GetLastName}"         
+                                    "#{NamePrefix} @{Name.GetFirstName} @{Name.GetLastName}"
                 };
             }
         }

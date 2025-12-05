@@ -1,9 +1,9 @@
-﻿namespace Faker.Locales
+namespace Faker.Locales
 {
     [Locale(LocaleType.ko)]
     internal class Ko : En
     {
-        public override string Title { get { return "Korean"; } }
+        public override string[] Title { get { return new[] { "Korean" }; } }
 
         #region Address
         public override string[] PostCode
@@ -171,13 +171,13 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                     "#{StreetRoot}#{StreetSuffix}"
                                          };
             }
         }
 
-        public override bool HasFullStreetAddress
+        public bool HasFullStreetAddress
         {
             get
             {
@@ -191,7 +191,7 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "0#-#####-####",
                                     "0##-###-####",
                                     "0##-####-####"
@@ -205,7 +205,7 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                                      "연구소",
                                     "게임즈",
                                     "그룹",
@@ -227,7 +227,7 @@
             }
         }
 
-        public override string[] CompanyNameFormat
+        public string[] CompanyNameFormat
         {
             get
             {
@@ -239,11 +239,11 @@
         #endregion
 
         #region Internet
-        public override string[] FreeEmailDomain
+        public string[] FreeEmailDomain
         {
             get
             {
-                return new[] { 
+                return new[] {
                                      "gmail.com",
                                     "yahoo.co.kr",
                                     "hanmail.net",
@@ -252,11 +252,11 @@
             }
         }
 
-        public override string[] DomainSuffix
+        public string[] DomainSuffix
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "co.kr",
                                     "com",
                                     "biz",
@@ -271,11 +271,11 @@
         #endregion
 
         #region Lorem
-        public override string[] LoremWord
+        public string[] LoremWord
         {
             get
             {
-                return new[] { 
+                return new[] {
                                 "국가는",
                                 "법률이",
                                 "정하는",
@@ -414,7 +414,7 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "서연",
                                     "민서",
                                     "서현",
@@ -444,7 +444,7 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "김",
                                     "이",
                                     "박",

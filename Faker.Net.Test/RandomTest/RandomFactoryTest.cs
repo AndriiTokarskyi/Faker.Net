@@ -1,5 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using System.Reflection;
 using Faker.Locales;
 using Faker.Random;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -14,8 +15,11 @@ namespace Faker.Net.Test.RandomTest
         {
             int i = RandomProxy.Next();
             DummyClass d = new DummyClass(i);
-            var r = new RandomFactory(d, LocaleType.en);
-            var result = r.GetRandomItemFromProperty<int>("Test1", d);
+            var randomFactoryType = typeof(Faker.Random.RandomProxy).Assembly.GetType("Faker.Random.RandomFactory");
+            var r = Activator.CreateInstance(randomFactoryType, BindingFlags.NonPublic | BindingFlags.Instance, null, new object[] { d, LocaleType.en }, null);
+            var method = randomFactoryType.GetMethod("GetRandomItemFromProperty", BindingFlags.Public | BindingFlags.Instance);
+            var genericMethod = method.MakeGenericMethod(typeof(int));
+            var result = (int)genericMethod.Invoke(r, new object[] { "Test1", d });
             Assert.IsTrue(Array.Exists(d.Test1, n => n == result));
         }
 
@@ -25,11 +29,14 @@ namespace Faker.Net.Test.RandomTest
             int m = RandomProxy.Next();
             DummyClass d = new DummyClass(m);
             string format = @"#{Test1} #{Test2}";
-            var r = new RandomFactory(d, LocaleType.en);            
+            var randomFactoryType = typeof(Faker.Random.RandomProxy).Assembly.GetType("Faker.Random.RandomFactory");
+            var r = Activator.CreateInstance(randomFactoryType, BindingFlags.NonPublic | BindingFlags.Instance, null, new object[] { d, LocaleType.en }, null);
 
             for (int i = 0; i < 100000; i++)
             {
-                var result = r.FillInRandomData<int>(format, d);
+                var method = randomFactoryType.GetMethod("FillInRandomData", BindingFlags.Public | BindingFlags.Instance);
+                var genericMethod = method.MakeGenericMethod(typeof(int));
+                var result = (string)genericMethod.Invoke(r, new object[] { format, d });
                 string[] numbers = result.Split(' ');
                 Assert.AreEqual(numbers.Length, 2);
                 Assert.IsTrue(Array.Exists(d.Test1, n => n == int.Parse(numbers[0])));
@@ -43,10 +50,13 @@ namespace Faker.Net.Test.RandomTest
             int m = RandomProxy.Next();
             DummyClass d = new DummyClass(m);
             string format = @"#{Test1} #{Test2}";
-            var r = new RandomFactory(d, LocaleType.en);
+            var randomFactoryType = typeof(Faker.Random.RandomProxy).Assembly.GetType("Faker.Random.RandomFactory");
+            var r = Activator.CreateInstance(randomFactoryType, BindingFlags.NonPublic | BindingFlags.Instance, null, new object[] { d, LocaleType.en }, null);
             for (int i = 0; i < 100000; i++)
             {
-                var result = r.Next<int>(format);
+                var method = randomFactoryType.GetMethod("Next", BindingFlags.Public | BindingFlags.Instance);
+                var genericMethod = method.MakeGenericMethod(typeof(int));
+                var result = (string)genericMethod.Invoke(r, new object[] { format });
                 string[] numbers = result.Split(' ');
                 Assert.AreEqual(numbers.Length, 2);
                 Assert.IsTrue(Array.Exists(d.Test1, n => n == int.Parse(numbers[0])));
@@ -60,8 +70,11 @@ namespace Faker.Net.Test.RandomTest
             int m = RandomProxy.Next(2, 100);
             DummyClass d = new DummyClass(m);
             string format = @"#{Test1} #{Test1}";
-            var r = new RandomFactory(d, LocaleType.en);
-            var result = r.Next<int>(format);
+            var randomFactoryType = typeof(Faker.Random.RandomProxy).Assembly.GetType("Faker.Random.RandomFactory");
+            var r = Activator.CreateInstance(randomFactoryType, BindingFlags.NonPublic | BindingFlags.Instance, null, new object[] { d, LocaleType.en }, null);
+            var method = randomFactoryType.GetMethod("Next", BindingFlags.Public | BindingFlags.Instance);
+            var genericMethod = method.MakeGenericMethod(typeof(int));
+            var result = (string)genericMethod.Invoke(r, new object[] { format });
             string[] numbers = result.Split(' ');
             Assert.AreEqual(numbers.Length, 2);
             Assert.IsTrue(Array.Exists(d.Test1, n => n == int.Parse(numbers[0])));
@@ -73,24 +86,32 @@ namespace Faker.Net.Test.RandomTest
         public void TestFakerBaseDictionary()
         {
             Name n = new Name();
-            RandomFactory random = new RandomFactory(null, LocaleType.en);
-            Assert.AreEqual(n.GetType(), random.GetFakerObjectFromName("Name").GetType());
+            var randomFactoryType = typeof(Faker.Random.RandomProxy).Assembly.GetType("Faker.Random.RandomFactory");
+            var random = Activator.CreateInstance(randomFactoryType, BindingFlags.NonPublic | BindingFlags.Instance, null, new object[] { null, LocaleType.en }, null);
+            var method = randomFactoryType.GetMethod("GetFakerObjectFromName", BindingFlags.Public | BindingFlags.Instance);
+            var result = method.Invoke(random, new object[] { "Name" });
+            Assert.AreEqual(n.GetType(), result.GetType());
         }
 
         [TestMethod]
         public void TestFakerFillIn()
         {
             string pattern = "@{Name.GetFirstName}";
-            RandomFactory random = new RandomFactory(null, LocaleType.en);
-            
+            var randomFactoryType = typeof(Faker.Random.RandomProxy).Assembly.GetType("Faker.Random.RandomFactory");
+            var random = Activator.CreateInstance(randomFactoryType, BindingFlags.NonPublic | BindingFlags.Instance, null, new object[] { null, LocaleType.en }, null);
+
             List<string> names = new List<string>();
-            En en = new En();
-            foreach (var n in en.FirstName) names.Add(n);
+            var localeType = typeof(Faker.Random.RandomProxy).Assembly.GetType("Faker.Locales.en.En");
+            var localeInstance = Activator.CreateInstance(localeType);
+            var firstNameProperty = localeType.GetProperty("FirstName");
+            var firstNameArray = (string[])firstNameProperty.GetValue(localeInstance);
+            foreach (var n in firstNameArray) names.Add(n);
             //foreach (var n in en.MaleFirstName) names.Add(n);
             //foreach (var n in en.FemaleFirstName) names.Add(n);
             for (int i  = 0; i < 100000; i++)
             {
-                var result = random.FillInRandomDataFromMethod(pattern);
+                var method = randomFactoryType.GetMethod("FillInRandomDataFromMethod", BindingFlags.Public | BindingFlags.Instance);
+                var result = (string)method.Invoke(random, new object[] { pattern });
                 Assert.IsTrue(names.Contains(result));
             }
         }

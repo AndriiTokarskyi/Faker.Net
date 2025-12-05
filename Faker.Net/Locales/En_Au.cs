@@ -1,9 +1,9 @@
-﻿namespace Faker.Locales
+namespace Faker.Locales
 {
     [Locale(LocaleType.en_AU)]
-    internal class En_Au : En
+    internal class En_Au
     {
-        public override string[] FirstName
+        public virtual string[] FirstName
         {
             get
             {
@@ -211,7 +211,7 @@
             }
         }
 
-        public override string[] LastName
+        public virtual string[] LastName
         {
             get
             {
@@ -505,7 +505,7 @@
             }
         }
 
-        public override string[] CompanySuffix
+        public virtual string[] CompanySuffix
         {
             get
             {
@@ -519,7 +519,7 @@
             }
         }
 
-        public override string[] DomainSuffix
+        public virtual string[] DomainSuffix
         {
             get
             {
@@ -533,7 +533,7 @@
             }
         }
 
-        public override string[] StateAbbr
+        public virtual string[] StateAbbr
         {
             get
             {
@@ -549,7 +549,7 @@
             }
         }
 
-        public override string[] State
+        public virtual string[] State
         {
             get
             {
@@ -565,7 +565,7 @@
             }
         }
 
-        public override string[] PostCode
+        public virtual string[] PostCode
         {
             get
             {
@@ -580,7 +580,7 @@
             }
         }
 
-        public override string[] StreetSuffix
+        public virtual string[] StreetSuffix
         {
             get
             {
@@ -625,7 +625,7 @@
             }
         }
 
-        public override string[] PhoneNumberFormat
+        public virtual string[] PhoneNumberFormat
         {
             get
             {

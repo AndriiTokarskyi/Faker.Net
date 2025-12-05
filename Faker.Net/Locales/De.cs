@@ -1,46 +1,46 @@
-﻿namespace Faker.Locales
+namespace Faker.Locales
 {
     [Locale(LocaleType.de)]
-    internal class De : En
+    internal class De
     {
-        public override string Title { get { return "German"; } }
+        public virtual string Title { get { return "German"; } }
 
         #region Geography
-        public override string[] CityPrefix
+        public virtual string[] CityPrefix
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "Nord",
                                     "Ost",
                                     "West",
                                     "Süd",
                                     "Neu",
                                     "Alt",
-                                    "Bad"               
+                                    "Bad"
                 };
-            }   
+            }
         }
 
-        public override string[] CitySuffix
+        public virtual string[] CitySuffix
         {
             get
             {
-                return new[] { 
+                return new[] {
                                 "stadt",
                                 "dorf",
                                 "land",
                                 "scheid",
-                                "burg"              
+                                "burg"
                 };
-            }   
+            }
         }
 
-        public override string[] Country
+        public virtual string[] Country
         {
             get
             {
-                return new[] { 
+                return new[] {
                                 "Ägypten",
                                 "Äquatorialguinea",
                                 "Äthiopien",
@@ -277,16 +277,16 @@
                                 "Weihnachtsinsel",
                                 "Westsahara",
                                 "Zentralafrikanische Republik",
-                                "Zypern"              
+                                "Zypern"
                 };
-            }  
+            }
         }
 
         public string[] StreetRoot
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "Ackerweg",
                                     "Adalbert-Stifter-Str.",
                                     "Adalbertstr.",
@@ -1317,54 +1317,54 @@
                                     "Zum Claashäuschen",
                                     "Zündhütchenweg",
                                     "Zur Alten Brauerei",
-                                    "Zur alten Fabrik"              
+                                    "Zur alten Fabrik"
                 };
-            }  
+            }
         }
 
-        public override string[] BuildingNumberFormat
+        public virtual string[] BuildingNumberFormat
         {
             get
             {
-                return new[] { 
+                return new[] {
                                 "###",
                                 "##",
                                 "#",
                                 "##a",
                                 "##b",
-                                "##c"             
+                                "##c"
                 };
-            }   
+            }
         }
 
-        public override string[] SecondaryStreetNameFormat
+        public virtual string[] SecondaryStreetNameFormat
         {
             get
             {
-                return new[] { 
+                return new[] {
                                 "Apt. ###",
                                 "Zimmer ###",
-                                "# OG"            
+                                "# OG"
                 };
-            }   
+            }
 
         }
 
-        public override string[] PostCode
+        public virtual string[] PostCode
         {
             get
             {
-                return new[] { 
-                                "#####"           
+                return new[] {
+                                "#####"
                 };
-            }   
+            }
         }
 
-        public override string[] State
+        public virtual string[] State
         {
             get
             {
-                return new[] { 
+                return new[] {
                                 "Baden-Württemberg",
                                 "Bayern",
                                 "Berlin",
@@ -1380,16 +1380,16 @@
                                 "Sachsen",
                                 "Sachsen-Anhalt",
                                 "Schleswig-Holstein",
-                                "Thüringen"          
+                                "Thüringen"
                 };
-            }  
+            }
         }
 
-        public override string[] StateAbbr
+        public virtual string[] StateAbbr
         {
             get
             {
-                return new[] { 
+                return new[] {
                                 "BW",
                                 "BY",
                                 "BE",
@@ -1405,35 +1405,35 @@
                                 "SN",
                                 "ST",
                                 "SH",
-                                "TH"        
+                                "TH"
                 };
-            }   
+            }
         }
 
-        public override string[] CityNameFormat
+        public virtual string[] CityNameFormat
         {
             get
             {
-                return new[] { 
+                return new[] {
                                 "#{CityPrefix} #{Name.GetFirstName}#{CitySuffix}",
                                 "#{CityPrefix} #{Name.GetFirstName}",
                                 "#{Name.GetFirstName}#{CitySuffix}",
-                                "#{Name.GetLastName}#{CitySuffix}"         
+                                "#{Name.GetLastName}#{CitySuffix}"
                 };
-            } 
+            }
         }
 
-        public override string[] StreetNameFormat
+        public virtual string[] StreetNameFormat
         {
             get
             {
-                return new[] { 
-                               "#{StreetRoot}"          
+                return new[] {
+                               "#{StreetRoot}"
                 };
-            }   
+            }
         }
 
-        public override string[] StreetAddressFormat
+        public virtual string[] StreetAddressFormat
         {
             get
             {
@@ -1441,7 +1441,7 @@
             }
         }
 
-        public override bool HasFullStreetAddress
+        public virtual bool HasFullStreetAddress
         {
             get
             {
@@ -1451,27 +1451,27 @@
         #endregion
 
         #region Company
-        public override string[] CompanySuffix
+        public virtual string[] CompanySuffix
         {
             get
             {
-                return new[] { 
+                return new[] {
                                 "GmbH",
                                 "AG",
                                 "Gruppe",
                                 "KG",
                                 "GmbH & Co. KG",
                                 "UG",
-                                "OHG"          
+                                "OHG"
                 };
-            } 
+            }
         }
 
-        public override string[] CompanyNameFormat
+        public virtual string[] CompanyNameFormat
         {
             get
             {
-                return new[] { 
+                return new[] {
                                 "#{Name.GetLastName} #{CompanySuffix}",
                                 "#{Name.GetLastName}-#{Name.GetLastName}",
                                 "#{Name.GetLastName}, #{Name.GetLastName} und #{Name.GetLastName}"
@@ -1481,29 +1481,29 @@
         #endregion
 
         #region Internet
-        public override string[] DomainSuffix
+        public virtual string[] DomainSuffix
         {
             get
             {
-                return new[] { 
+                return new[] {
                                 "com",
                                 "info",
                                 "name",
                                 "net",
                                 "org",
                                 "de",
-                                "ch"     
+                                "ch"
                 };
-            } 
+            }
         }
         #endregion
 
         #region Lorem
-        public override string[] LoremWord
+        public virtual string[] LoremWord
         {
             get
             {
-                return new[] { 
+                return new[] {
                                 "alias",
                                 "consequatur",
                                 "aut",
@@ -1752,18 +1752,18 @@
                                 "maiores",
                                 "doloribus",
                                 "asperiores",
-                                "repellat"         
+                                "repellat"
                 };
-            } 
+            }
         }
         #endregion
 
         #region Name
-        public override string[] FirstName
+        public virtual string[] FirstName
         {
             get
             {
-                return new[] { 
+                return new[] {
                                 "Aaron",
                                 "Abdul",
                                 "Abdullah",
@@ -2918,16 +2918,16 @@
                                 "Zeynep",
                                 "Zoe",
                                 "Zoey",
-                                "Zoé"    
+                                "Zoé"
                 };
-            } 
+            }
         }
 
-        public override string[] LastName
+        public virtual string[] LastName
         {
             get
             {
-                return new[] { 
+                return new[] {
                                 "Abel",
                                 "Abicht",
                                 "Abraham",
@@ -4616,62 +4616,62 @@
                                 "Zwiener",
                                 "Zümsande",
                                 "Östringer",
-                                "Überacker"    
+                                "Überacker"
                 };
-            } 
+            }
         }
 
-        public override string[] NamePrefix
+        public virtual string[] NamePrefix
         {
             get
             {
-                return new[] { 
+                return new[] {
                                 "Hr.",
                                 "Fr.",
                                 "Dr.",
                                 "Prof. Dr."
                 };
-            } 
+            }
         }
 
         public string[] NobilityTitlePrefix
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "zu",
                                     "von",
                                     "vom",
                                     "von der"
                 };
-            } 
+            }
         }
 
-        public override string[] NameFormat
+        public virtual string[] NameFormat
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "{0.8}{FirstName} {LastName}",
                                     "#{NamePrefix} @{Name.GetFirstName} @{Name.GetLastName}",
                                     "@{Name.GetFirstName} #{NobilityTitlePrefix} @{Name.GetLastName}"
                 };
-            } 
+            }
         }
 
-        public override string[] PhoneNumberFormat
+        public virtual string[] PhoneNumberFormat
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "(0###) #########",
                                     "(0####) #######",
                                     "+49-###-#######",
                                     "+49-####-########"
                 };
-            } 
+            }
         }
-        
+
         #endregion
     }
 }

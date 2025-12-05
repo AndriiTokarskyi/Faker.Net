@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Linq;
-using System.Web.Security;
 using Faker.Random;
 
 namespace Faker
@@ -19,7 +18,33 @@ namespace Faker
         public virtual string GetPassword() { return this.GetPassword(15); }
         public virtual string GetPassword(int length)
         {
-            return Membership.GeneratePassword(length, length >> 2);
+            const string alphanumeric = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            const string special = "!@#$%^&*()_-+=[{]};:>|./?";
+            int nonAlphanumericCount = length >> 2;
+            int alphanumericCount = length - nonAlphanumericCount;
+
+            var password = new char[length];
+
+            for (int i = 0; i < alphanumericCount; i++)
+            {
+                password[i] = alphanumeric[RandomProxy.Next(alphanumeric.Length)];
+            }
+
+            for (int i = alphanumericCount; i < length; i++)
+            {
+                password[i] = special[RandomProxy.Next(special.Length)];
+            }
+
+            // Shuffle the password characters
+            for (int i = length - 1; i > 0; i--)
+            {
+                int j = RandomProxy.Next(i + 1);
+                char temp = password[i];
+                password[i] = password[j];
+                password[j] = temp;
+            }
+
+            return new string(password);
         }
 
         public virtual string GetAvatarURL()
@@ -92,7 +117,7 @@ namespace Faker
         {
             return Selector.GetRandomItemFromList(locale.DomainSuffix);
         }
-        
+
         private string randInt(int minValue, int maxValue)
         {
             return RandomProxy.Next(minValue, maxValue).ToString();

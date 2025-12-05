@@ -1,16 +1,16 @@
-﻿namespace Faker.Locales
+namespace Faker.Locales
 {
     [Locale(LocaleType.ja)]
     internal class Ja : En
     {
-        public override string Title { get { return "Japanese"; } }
+        public override string[] Title { get { return new[] { "Japanese" }; } }
 
         #region Geography
         public override string[] PostCode
         {
             get
             {
-                return new[] { 
+                return new[] {
                                      "###-####"
                 };
             }
@@ -20,7 +20,7 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "北海道",
                                     "青森県",
                                     "岩手県",
@@ -76,7 +76,7 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "1",
                                     "2",
                                     "3",
@@ -132,7 +132,7 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "北",
                                     "東",
                                     "西",
@@ -148,7 +148,7 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "市",
                                     "区",
                                     "町",
@@ -161,7 +161,7 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                                     "#{CityPrefix}@{Name.GetLastName}#{CitySuffix}",
                                     "@{Name.GetFirstName}#{CitySuffix}",
                                     "#{CityPrefix}@{Name.GetLastName}#{CitySuffix}",
@@ -174,14 +174,14 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                                      "@{Name.GetLastName}#{StreetSuffix}",
                                      "@{Name.GetLastName}#{StreetSuffix}"
                 };
             }
         }
 
-        public override bool HasFullStreetAddress
+        public bool HasFullStreetAddress
         {
             get
             {
@@ -195,7 +195,7 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                                    "0####-#-####",
                                     "0###-##-####",
                                     "0##-###-####",
@@ -210,7 +210,7 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                                      "佐藤",
                                     "鈴木",
                                     "高橋",
@@ -239,7 +239,7 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                                    "大翔",
                                     "蓮",
                                     "颯太",
@@ -269,7 +269,7 @@
         {
             get
             {
-                return new[] { 
+                return new[] {
                                    "@{Name.GetLastName} @{Name.GetFirstName}"
                 };
             }

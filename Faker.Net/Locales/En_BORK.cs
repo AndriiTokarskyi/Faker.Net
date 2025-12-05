@@ -1,9 +1,9 @@
-﻿namespace Faker.Locales
+namespace Faker.Locales
 {
     [Locale(LocaleType.en_BORK)]
-    internal class En_BORK : En
+    internal class En_BORK
     {
-        public override string[] LoremWord
+        public string[] LoremWord
         {
             get
             {
