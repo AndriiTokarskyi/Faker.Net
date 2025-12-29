@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Faker.Net.Test</AssemblyName>
+    <IsCodedUITest>False</IsCodedUITest>
+    <OutputType>Library</OutputType>
+    <ReferencePath>$(ProgramFiles)\Common Files\microsoft shared\VSTT\$(VisualStudioVersion)\UITestExtensionPackages</ReferencePath>
+    <RootNamespace>Faker.Net.Test</RootNamespace>
+    <TargetFramework>net10.0</TargetFramework>
+    <TestProjectType>UnitTest</TestProjectType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MSTest.TestFramework" Version="*"></PackageReference>
+    <PackageReference Include="MSTest.TestAdapter" Version="*"></PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="*"></PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Faker.Net\Faker.Net.csproj"></ProjectReference>
+  </ItemGroup>
+  <Choose>
+    <When Condition="('$(VisualStudioVersion)' == '10.0' or '$(VisualStudioVersion)' == '') and '$(TargetFrameworkVersion)' == 'v3.5'"></When>
+    <Otherwise></Otherwise>
+  </Choose>
+  <Choose>
+    <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'"></When>
+  </Choose>
+</Project>
