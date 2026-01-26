@@ -1,0 +1,25 @@
+ProjectName,FileName,DetectionType,DetectionItem,Description,SeverityLevel,Recommendation
+Faker.Net.Example,N/A,ExternalConnectivityConsiderations,ExternalServiceConnectivity,Detected feature HttpLibraryFeature. Project potentially connects to external services.,Low,Recommend verifying the external service connectivity for Linux.
+Faker.Net.Example,N/A,WindowsSpecificConsiderations,FilePermission,Detected feature FileAccessControlFeature. Project contains APIs that can be used to modify file permissions.,Low,Recommend verifying file permissions.
+Faker.Net.Example,N/A,WindowsSpecificConsiderations,Package,'System.Resources.Extensions-10.0.0-NUGET' is cross-platform incompatible.,High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,'System.Console.WriteLine(string?)' of package 'System.Console-10.0.0-SDK' is cross-platform incompatible.,High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,"'System.Console.WriteLine(string, object?, object?)' of package 'System.Console-10.0.0-SDK' is cross-platform incompatible.",High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,'System.Collections.Generic.IEnumerable<TSource>.ElementAt<TSource>(int)' of package 'System.Linq-10.0.0-SDK' is cross-platform incompatible.,High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,"'int.TryParse(string?, out int)' of package 'System.Runtime-10.0.0-SDK' is cross-platform incompatible.",High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,'System.Console.ReadLine()' of package 'System.Console-10.0.0-SDK' is cross-platform incompatible.,High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,'System.Console.Clear()' of package 'System.Console-10.0.0-SDK' is cross-platform incompatible.,High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,'string.IsNullOrWhiteSpace(string?)' of package 'System.Runtime-10.0.0-SDK' is cross-platform incompatible.,High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,"'string.Format(string, object?, object?)' of package 'System.Runtime-10.0.0-SDK' is cross-platform incompatible.",High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,'System.Reflection.Assembly.GetAssembly(System.Type)' of package 'System.Runtime-10.0.0-SDK' is cross-platform incompatible.,High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,'System.Reflection.Assembly.GetTypes()' of package 'System.Runtime-10.0.0-SDK' is cross-platform incompatible.,High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,"'System.Collections.Generic.Dictionary<TKey, TValue>.Add(TKey, TValue)' of package 'System.Collections-10.0.0-SDK' is cross-platform incompatible.",High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,"'System.Activator.CreateInstance(System.Type, params object?[]?)' of package 'System.Runtime-10.0.0-SDK' is cross-platform incompatible.",High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,'System.Enum.ToString()' of package 'System.Runtime-10.0.0-SDK' is cross-platform incompatible.,High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,'object.GetType()' of package 'System.Runtime-10.0.0-SDK' is cross-platform incompatible.,High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,'System.Type.GetMethods()' of package 'System.Runtime-10.0.0-SDK' is cross-platform incompatible.,High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,'System.Reflection.MethodInfo.GetBaseDefinition()' of package 'System.Runtime-10.0.0-SDK' is cross-platform incompatible.,High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,'System.Reflection.MethodBase.GetParameters()' of package 'System.Runtime-10.0.0-SDK' is cross-platform incompatible.,High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,'System.Collections.Generic.List<T>.Add(T)' of package 'System.Collections-10.0.0-SDK' is cross-platform incompatible.,High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,'System.Collections.Generic.List<T>.ToArray()' of package 'System.Collections-10.0.0-SDK' is cross-platform incompatible.,High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,'object.ToString()' of package 'System.Runtime-10.0.0-SDK' is cross-platform incompatible.,High,No recommendation
+Faker.Net.Example,Program.cs,WindowsSpecificConsiderations,API,"'System.Reflection.MethodBase.Invoke(object?, object?[]?)' of package 'System.Runtime-10.0.0-SDK' is cross-platform incompatible.",High,No recommendation

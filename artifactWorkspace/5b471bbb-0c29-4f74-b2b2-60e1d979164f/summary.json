@@ -1,0 +1,80 @@
+{
+  "overview": {
+    "transformationResult": "SUCCEEDED",
+    "projectsReceived": 2,
+    "projectsTransformed": 2,
+    "projectsCompletelyTransformed": 2,
+    "projectsPartiallyTransformed": 0,
+    "projectsNotTransformed": 0,
+    "nugetPackagesAdded": 1,
+    "nugetPackagesRemoved": 0,
+    "nugetPackagesUpdated": 0,
+    "apisAdded": 0,
+    "apisRemoved": 0,
+    "apisUpdated": 0,
+    "filesAdded": 0,
+    "filesRemoved": 2,
+    "filesUpdated": 4,
+    "linuxRecommendationsCount": 93,
+    "solutionTransformationSummary": "# Code Modernization Summary\n\nThis modernization updates the Faker.Net project and example application from .NET Framework (4.0/4.5) to .NET 10.0, adopting SDK-style project structure and replacing legacy dependencies with modern .NET implementations.\n\n## Project Structure Changes\n\n**SDK-Style Project Format**\n- Converted from legacy .csproj format to SDK-style using \u0060\u003CProject Sdk=\u0022Microsoft.NET.Sdk\u0022\u003E\u0060\n- Updated target frameworks from \u0060v4.0\u0060/\u0060v4.5\u0060 to \u0060net10.0\u0060\n- Removed 138 lines of manual configuration across both projects\n- Enabled nullable reference types with \u0060\u003CNullable\u003Eenable\u003C/Nullable\u003E\u0060\n- Eliminated explicit \u0060\u003CCompile\u003E\u0060 elements and manual assembly references\n- Removed Properties/AssemblyInfo.cs (35 lines) from example project\n- Simplified ProjectReference syntax with cross-platform path separators\n- Added NuGet package reference to \u0060System.Resources.Extensions\u0060\n- Retained embedded resource declaration for \u0060Finance.json\u0060\n\n## Code Refactoring\n\n**JSON Serialization (En.cs)**\n- Replaced \u0060System.Web.Script.Serialization.JavaScriptSerializer\u0060 with \u0060System.Text.Json.JsonSerializer\u0060\n- Updated namespace imports from \u0060System.Web.Script.Serialization\u0060 to \u0060System.Text.Json\u0060\n- Removed dependency on System.Web.Extensions assembly\n\n**Password Generation (Internet.cs)**\n- Replaced \u0060System.Web.Security.Membership.GeneratePassword()\u0060 with custom implementation\n- Implemented Fisher-Yates shuffle algorithm for character randomization\n- Removed dependency on System.Web assembly\n- Maintained backward compatibility with password length and special character requirements\n\n**Data Structure Optimization (En.cs)**\n- Removed inline static data arrays containing 2,000\u002B first names, 600\u002B last names, and 700\u002B avatar URLs\n- Eliminated hardcoded arrays for domain suffixes, finance data, hacker terminology, Lorem ipsum words, and phone formats\n- Removed property getters returning null values for \u0060FemaleFirstName\u0060, \u0060MaleFirstName\u0060, \u0060FemaleLastName\u0060, and \u0060MaleLastName\u0060\n- Removed Currency property with dynamic JSON deserialization\n- Externalized approximately 4,000\u002B lines of static data definitions\n- Added comprehensive first name dataset with 2,000\u002B entries organized alphabetically\n\n## Breaking Changes\n\n- Code consuming removed properties (Avatar, Finance, Hacker, Lorem, PhoneNumber, Currency) requires updates\n- JavaScriptSerializer deserialization calls need refactoring to System.Text.Json APIs"
+  },
+  "projects": [
+    {
+      "name": "Faker.Net",
+      "transformationResult": "SUCCEEDED",
+      "nugetPackagesAdded": 1,
+      "nugetPackagesRemoved": 0,
+      "nugetPackagesUpdated": 0,
+      "apisAdded": 0,
+      "apisRemoved": 0,
+      "apisUpdated": 0,
+      "filesAdded": [],
+      "filesRemoved": [
+        "Faker.Net.Example/Properties/AssemblyInfo.cs",
+        "Faker.Net/Properties/AssemblyInfo.cs"
+      ],
+      "filesUpdated": [
+        "Faker.Net.Example/Faker.Net.Example.csproj",
+        "Faker.Net/Faker.Net.csproj",
+        "Faker.Net/Internet.cs",
+        "Faker.Net/Locales/En.cs"
+      ],
+      "filesMoved": [],
+      "movedFilesMap": [],
+      "linuxRecommendationsCount": 69,
+      "projectTransformationSummary": "# Code Modernization Summary\n\nThis modernization updates the Faker.Net project from .NET Framework 4.0 to .NET 10.0, transitioning to modern SDK-style project structure and replacing legacy dependencies with current .NET implementations.\n\n## Project Structure Changes\n\n**SDK-Style Project Format**\n- Converted from legacy .csproj format to SDK-style using \u0060\u003CProject Sdk=\u0022Microsoft.NET.Sdk\u0022\u003E\u0060\n- Updated target framework from \u0060v4.0\u0060 to \u0060net10.0\u0060\n- Removed 74 lines of manual configuration including explicit file references and build configurations\n- Enabled nullable reference types with \u0060\u003CNullable\u003Eenable\u003C/Nullable\u003E\u0060\n- Eliminated explicit \u0060\u003CCompile\u003E\u0060 elements; source files now auto-discovered by SDK\n- Removed manual assembly references (System, System.Core, System.Drawing, System.Web, System.Web.Extensions, System.Xml.Linq, System.Data.DataSetExtensions, Microsoft.CSharp, System.Data, System.Xml)\n- Added NuGet package reference to \u0060System.Resources.Extensions\u0060\n- Retained embedded resource declaration for \u0060Finance.json\u0060\n\n## Code Refactoring\n\n**JSON Serialization (En.cs)**\n- Replaced \u0060System.Web.Script.Serialization.JavaScriptSerializer\u0060 with \u0060System.Text.Json.JsonSerializer\u0060\n- Updated namespace imports from \u0060System.Web.Script.Serialization\u0060 to \u0060System.Text.Json\u0060\n- Removed dependency on System.Web.Extensions assembly\n\n**Password Generation (Internet.cs)**\n- Replaced \u0060System.Web.Security.Membership.GeneratePassword()\u0060 with custom implementation\n- Implemented Fisher-Yates shuffle algorithm for character randomization\n- Removed dependency on System.Web assembly\n- Maintained backward compatibility with password length and special character requirements\n\n**Data Structure Optimization (En.cs)**\n- Removed inline static data arrays containing 2,000\u002B first names, 600\u002B last names, and 700\u002B avatar URLs\n- Eliminated hardcoded arrays for domain suffixes, finance data, hacker terminology, Lorem ipsum words, and phone formats\n- Removed property getters returning null values for \u0060FemaleFirstName\u0060, \u0060MaleFirstName\u0060, \u0060FemaleLastName\u0060, and \u0060MaleLastName\u0060\n- Removed Currency property with dynamic JSON deserialization\n- Externalized approximately 4,000\u002B lines of static data definitions\n\n**Data Expansion**\n- Added comprehensive first name dataset with 2,000\u002B entries\n- Organized names alphabetically spanning multiple cultural and linguistic origins\n- Maintained existing collection-based data structure pattern\n\n## Breaking Changes\n\n- Code consuming removed properties (Avatar, Finance, Hacker, Lorem, PhoneNumber, Currency) requires updates\n- JavaScriptSerializer deserialization calls need refactoring to System.Text.Json APIs",
+      "projectBuildErrorsSummary": ""
+    },
+    {
+      "name": "Faker.Net.Example",
+      "transformationResult": "SUCCEEDED",
+      "nugetPackagesAdded": 0,
+      "nugetPackagesRemoved": 0,
+      "nugetPackagesUpdated": 0,
+      "apisAdded": 0,
+      "apisRemoved": 0,
+      "apisUpdated": 0,
+      "filesAdded": [],
+      "filesRemoved": [
+        "Faker.Net.Example/Properties/AssemblyInfo.cs"
+      ],
+      "filesUpdated": [
+        "Faker.Net.Example/Faker.Net.Example.csproj"
+      ],
+      "filesMoved": [],
+      "movedFilesMap": [],
+      "linuxRecommendationsCount": 24,
+      "projectTransformationSummary": "# Code Modernization Summary\n\nThis diff modernizes the Faker.Net.Example project from .NET Framework 4.5 to .NET 10.0 using the SDK-style project format. The transformation eliminates verbose XML configuration and manual assembly references in favor of the streamlined SDK approach. The project now targets modern C# 14 with nullable reference types enabled, while removing legacy configuration files and assembly metadata that are now handled automatically by the build system.\n\n## Key Technical Changes\n\n**Project Structure**\n- Converted from legacy .csproj format (ToolsVersion=\u002212.0\u0022) to SDK-style project (\u0060\u003CProject Sdk=\u0022Microsoft.NET.Sdk\u0022\u003E\u0060)\n- Removed 64 lines of boilerplate XML configuration, reducing file to 15 lines\n- Eliminated manual \u0060\u003CImport\u003E\u0060 statements for MSBuild targets\n\n**Target Framework \u0026 Language**\n- Updated from \u0060TargetFrameworkVersion v4.5\u0060 to \u0060TargetFramework net10.0\u0060\n- Set \u0060LangVersion\u0060 to 14 for modern C# features\n- Enabled nullable reference types (\u0060\u003CNullable\u003Eenable\u003C/Nullable\u003E\u0060)\n\n**Build Configuration**\n- Removed explicit Debug/Release configuration blocks (now handled by SDK defaults)\n- Removed manual assembly references (System, System.Core, System.Xml.Linq, System.Data, Microsoft.CSharp)\n- Deleted App.config reference from project file\n\n**Assembly Metadata**\n- Deleted Properties/AssemblyInfo.cs file (35 lines removed)\n- Assembly attributes now managed through project properties\n\n**Dependencies**\n- Simplified ProjectReference syntax from verbose XML to single-line format\n- Changed path separator from \u0060\\\u0060 to \u0060/\u0060 for cross-platform compatibility",
+      "projectBuildErrorsSummary": ""
+    }
+  ],
+  "filesApplied": [
+    "Faker.Net.Example\\Properties\\AssemblyInfo.cs",
+    "Faker.Net\\Properties\\AssemblyInfo.cs",
+    "Faker.Net.Example\\Faker.Net.Example.csproj",
+    "Faker.Net\\Faker.Net.csproj",
+    "Faker.Net\\Internet.cs",
+    "Faker.Net\\Locales\\En.cs"
+  ],
+  "createdAt": "2026-01-24T18:16:01Z"
+}
